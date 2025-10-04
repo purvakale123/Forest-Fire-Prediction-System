@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forest Fire Prediction</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="light-blue lighten-1">
+    <div class="nav-wrapper container"><a href="#" class="brand-logo">Forest Fire</a></div>
+  </nav>
+
+  <div class="container section">
+    <h4 class="center orange-text">Predict Forest Fire Occurrence</h4>
+
+    <form action="/predict" method="post" class="row">
+      <div class="input-field col s4">
+          <input name="Oxygen" type="number" step="any" required placeholder="">
+          <label>Oxygen (ppm)</label>
+      </div>
+      <div class="input-field col s4">
+          <input name="Temperature" type="number" step="any" required placeholder="">
+          <label>Temperature (°C)</label>
+      </div>
+      <div class="input-field col s4">
+          <input name="Humidity" type="number" step="any" required placeholder="">
+          <label>Humidity (%)</label>
+      </div>
+      <div class="center">
+        <button type="submit" class="btn orange">Predict</button>
+      </div>
+    </form>
+
+    {% if pred %}
+    <div class="center">
+      <h5>{{ pred }}</h5>
+      <p>{{ bhai }}</p>
+    </div>
+    {% endif %}
+    {% if measures %}
+
+    <div class="center">
+      <h6 class="orange-text">Recommended Preventive Measures:</h6>
+      <ul class="collection">
+        {% for step in measures %}
+          <li class="collection-item">{{ step }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
